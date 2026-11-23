@@ -494,6 +494,11 @@ which will cause all tests to fail if it’s begin read.</p>
 with instrumentation. To avoid this warning ensure that
 <em>verify_asan_link_order=0</em> is set in your environment and that you are
 using GCC 8 onwards.</p>
+<p>The same applies to generating the <code class="docutils literal notranslate"><span class="pre">mantid.simpleapi</span></code> type stubs, which
+imports Mantid from Python. The sanitizer presets in <code class="docutils literal notranslate"><span class="pre">CMakePresets.json</span></code>
+leave the <code class="docutils literal notranslate"><span class="pre">simpleapi_stubs</span></code> target out of the default build, but the
+<code class="docutils literal notranslate"><span class="pre">tools.python_typing.simpleapi_stubs</span></code> CTest fixture still runs it before the
+Python typing tests. Set <em>ASAN_OPTIONS</em> as above before running those tests.</p>
 </section>
 </section>
 </section>
