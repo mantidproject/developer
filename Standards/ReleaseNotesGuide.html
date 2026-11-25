@@ -401,23 +401,28 @@ Examples of the type of work normally requiring notes:-</p>
 <h2>How to add a release note<a class="headerlink" href="#how-to-add-a-release-note" title="Link to this heading">#</a></h2>
 <section id="creating-a-file-with-the-release-note">
 <h3>Creating a file with the release note<a class="headerlink" href="#creating-a-file-with-the-release-note" title="Link to this heading">#</a></h3>
-<p>To add a new release note on your PR, you need to create a new <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file and give it the name it in one of the following ways:
-- Using the Pull Request (PR) number (preferred method)
-- Using the Issue number (to be used if multiple PRs stem from the same issue)</p>
-<p>A good way to memorise why the PR number is preferred over issue number the is to think about which number is closer to your changes: The PR number directly identifies your work, whilst the issue number is more indirect (someone looking for your changes will need to scavenge issue number -&gt; PR number -&gt; merged changes).</p>
+<p>During normal development, add a release note to your PR by creating a new <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file and name it in one of the following ways:</p>
+<ul class="simple">
+<li><p>Using the Pull Request (PR) number (preferred method)</p></li>
+<li><p>Using the issue number (to be used if multiple PRs stem from the same issue)</p></li>
+</ul>
+<p>A good way to memorise why the PR number is preferred over issue number is to think about which number is closer to your changes: The PR number directly identifies your work, whilst the issue number is more indirect (someone looking for your changes will need to scavenge issue number -&gt; PR number -&gt; merged changes).</p>
 <p>As an example, if the your PR number is <code class="docutils literal notranslate"><span class="pre">1234</span></code> then the release notes file you create should be called <code class="docutils literal notranslate"><span class="pre">1234.rst</span></code>.</p>
 </section>
 <section id="where-to-create-your-file-with-the-release-note">
 <h3>Where to create your file with the release note<a class="headerlink" href="#where-to-create-your-file-with-the-release-note" title="Link to this heading">#</a></h3>
 <p>Release note files need to be created in the directory relating to the next release version e.g. <code class="docutils literal notranslate"><span class="pre">v6.15.0</span></code>. Navigate to this directory and then navigate through the sub-directories until you reach a suitable sub heading. All notes need to be placed within a <code class="docutils literal notranslate"><span class="pre">New_features</span></code>
 or <code class="docutils literal notranslate"><span class="pre">Bugfixes</span></code> directory. For example a Bugfix release note for Engineering Diffraction should sit within <code class="docutils literal notranslate"><span class="pre">/Diffraction/Engineering/Bugfixes</span></code> .</p>
-<p>Release notes should not be placed in any directory outside of <code class="docutils literal notranslate"><span class="pre">New_features</span></code> or <code class="docutils literal notranslate"><span class="pre">Bugfixes</span></code> e.g. do not place release notes in <code class="docutils literal notranslate"><span class="pre">/Diffraction/Engineering</span></code>. You should also not save release notes in any directory titled <code class="docutils literal notranslate"><span class="pre">Used</span></code> as this is for notes that have already been collated into the release notes.
+<p>During normal development, release notes should not be placed in any directory outside of <code class="docutils literal notranslate"><span class="pre">New_features</span></code> or <code class="docutils literal notranslate"><span class="pre">Bugfixes</span></code> e.g. do not place release notes in <code class="docutils literal notranslate"><span class="pre">/Diffraction/Engineering</span></code>. You should also not save release notes in any directory titled <code class="docutils literal notranslate"><span class="pre">Used</span></code> as this is for notes that have already been collated into the release notes.
 The only exception to this is for Algorithms and Fit Functions in the Framework Directory that additionally have <code class="docutils literal notranslate"><span class="pre">Deprecated</span></code> and <code class="docutils literal notranslate"><span class="pre">Removed</span></code>.</p>
 <p>If you are uncertain where your release note should be see the <a class="reference internal" href="#releasenotefilestructure"><span class="std std-ref">Standard File Structure</span></a>.</p>
+<p><strong>After code freeze and amalgamation:</strong> Any new changes merged into the release branch (release-next) must have their release notes added directly to the main release notes page,
+rather than creating an individual <code class="docutils literal notranslate"><span class="pre">&lt;pr-number&gt;.rst</span></code> file. The pull request author is responsible for adding and editing the notes to integrate them with the existing content.
+Individual files are not permitted at this stage, as they will be unreferenced and rejected by a pre-commit hook.</p>
 </section>
 <section id="how-to-write-a-release-note">
 <h3>How to write a release note<a class="headerlink" href="#how-to-write-a-release-note" title="Link to this heading">#</a></h3>
-<p>In the release note file,  Always start your release note with <code class="docutils literal notranslate"><span class="pre">-</span></code> so that it will be formatted as a bullet point in the collated list, e.g. <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">A</span> <span class="pre">new</span> <span class="pre">release</span> <span class="pre">note.</span></code>.
+<p>When adding a release note to an individual <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file, always start it with <code class="docutils literal notranslate"><span class="pre">-</span></code> so that it will be formatted as a bullet point in the collated list, e.g. <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">A</span> <span class="pre">new</span> <span class="pre">release</span> <span class="pre">note.</span></code>.
 Release notes are intended for our non-developer scientific users and should be direct, clear and concise.
 Your note should summarise your work to a non-developer audience without containing lengthy details of the implementation in the code base.</p>
 <p>Most release notes are one or two sentences. If your new feature/bugfix requires lengthy explanations for users you probably need to add or update other documentation. You can then summarise the work in the release note and include
@@ -457,8 +462,10 @@ You can rephrase it as:</p>
 </section>
 <section id="amending-release-notes">
 <h3>Amending release notes<a class="headerlink" href="#amending-release-notes" title="Link to this heading">#</a></h3>
-<p>If you need to amend a release note from a previous Pull Request (PR) during sprint it is fine to do this as the automated script will update the release note. Provided developers use the naming conventions for files outlined below it should be easy to find the release note you wish to amend.
-If the release note you wish to amend is within a <code class="docutils literal notranslate"><span class="pre">Used</span></code> directory you will need to contact the Release Editor to discuss how to get the release note amended.</p>
+<p>During normal development, you can amend a release note from a previous pull request by editing its <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file.
+The automated script will incorporate the changes when the release notes are next collated.</p>
+<p>After code freeze and amalgamation, any amendments must be made directly to the main release notes page rather than to individual files.</p>
+<p>If you are unsure about how to amend a release note, contact the Release Editor.</p>
 </section>
 <section id="adding-sub-headings">
 <h3>Adding sub-headings<a class="headerlink" href="#adding-sub-headings" title="Link to this heading">#</a></h3>
@@ -489,7 +496,7 @@ another sub-heading (e.g. Powder Diffraction, Algorithms, MSlice), you need to d
 <p>Images or gif walkthroughs can be an excellent way to convey information easily and clearly. To add an image first save your image as a <code class="docutils literal notranslate"><span class="pre">.png</span></code> or <code class="docutils literal notranslate"><span class="pre">.gif</span></code> file in the <code class="docutils literal notranslate"><span class="pre">../docs/source/images/</span></code> folder.
 In your release note add an empty line and then on a new line add the following sphinx directive</p>
 <div class="highlight-rest notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">image</span><span class="p">::</span>  ../../images/filenameOfYourImage.png
-            <span class="nc">:align:</span> center
+        <span class="nc">:align:</span> center
 </pre></div>
 </div>
 <p>Note that the recommended alignment is center and the align command is on the second line of the code block in alignment with the <code class="docutils literal notranslate"><span class="pre">../</span></code> at the start of the image link.</p>
@@ -511,106 +518,88 @@ verify links work) but it gives you an idea of how it might look.</p>
 </section>
 <section id="during-release">
 <h3>During release<a class="headerlink" href="#during-release" title="Link to this heading">#</a></h3>
-<p>During the release period the automated scripting is turned off and the Release Editor will manually amalgamate release notes as part of their role. This should have no impact on adding new release notes provided you continue to follow the conventions above and do not save any files in the <code class="docutils literal notranslate"><span class="pre">Used</span></code> directories.
+<p>After code freeze and amalgamation, any new changes merged into the release branch (release-next) must have their release notes added directly to the main release notes page,
+rather than creating an individual <code class="docutils literal notranslate"><span class="pre">&lt;pr-number&gt;.rst</span></code> file. The pull request author is responsible for adding and editing the notes to integrate them with the existing content.
+Individual files are not permitted at this stage, as they will be unreferenced and rejected by a pre-commit hook.
 If you have any queries or concerns about release notes, particularly if you want to edit previous release notes, please contact the Release Editor.</p>
 </section>
 <section id="standard-release-file-structure">
 <span id="releasenotefilestructure"></span><h3>Standard Release file structure<a class="headerlink" href="#standard-release-file-structure" title="Link to this heading">#</a></h3>
 <p>This is the basic directory structure that is available to you for release notes.</p>
-<ul>
+<ul class="simple">
 <li><p>Diffraction (Main Heading)</p>
 <ul>
 <li><p>Powder Diffraction (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Engineering Diffraction (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Single Crystal Diffraction (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 </ul>
 </li>
 <li><p>Direct Geometry (Main Heading)</p>
 <ul>
 <li><p>General (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>CrystalField (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>MSlice (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 </ul>
 </li>
 <li><p>Framework (Main Heading)</p>
 <ul>
 <li><p>Algorithms (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 <li><p>Deprecated</p></li>
 <li><p>Removed</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Fit Functions (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 <li><p>Deprecated</p></li>
 <li><p>Removed</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Data Objects (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Python (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 </ul>
 </li>
@@ -619,12 +608,10 @@ If you have any queries or concerns about release notes, particularly if you wan
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 <li><p>Algorithms (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 </ul>
 </li>
@@ -633,12 +620,10 @@ If you have any queries or concerns about release notes, particularly if you wan
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 <li><p>Algorithms (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 </ul>
 </li>
@@ -647,77 +632,61 @@ If you have any queries or concerns about release notes, particularly if you wan
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 <li><p>InstrumentViewer (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>SliceViewer (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 </ul>
 </li>
 <li><p>Muon (Main Heading)</p>
 <ul>
 <li><p>Frequency Domain Analysis (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Muon Analysis (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Muon and Frequency Domain Analysis (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>ALC (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Elemental Analysis (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 <li><p>Algorithms (Sub-heading)</p>
-<blockquote>
-<div><ul class="simple">
+<ul>
 <li><p>Bugfixes</p></li>
 </ul>
-</div></blockquote>
 </li>
 </ul>
 </li>
 <li><p>Reflectometry (Main Heading)</p>
-<ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>
 </li>
 <li><p>SANS (Main Heading)</p>
-<ul class="simple">
+<ul>
 <li><p>New features</p></li>
 <li><p>Bugfixes</p></li>
 </ul>

@@ -579,8 +579,10 @@ language, layout, and collecting images.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> on <code class="docutils literal notranslate"><span class="pre">release-next</span></code>.</p></li>
 <li><p>Create a new branch using the <a class="reference external" href="https://developer.mantidproject.org/GitWorkflow.html#new-branches">Mantid Git Workflow guidance</a>.</p></li>
-<li><p>Navigate to your Mantid ‘build’ directory and open <code class="docutils literal notranslate"><span class="pre">command-prompt.bat</span></code>.</p></li>
-<li><p>In the new command prompt, navigate to the <a class="reference external" href="https://github.com/mantidproject/mantid/blob/main/tools/ReleaseNotes/release_editor.py">release_editor.py script</a> and run, parsing the correct version number. The script copies all of the separate release notes under the correct heading of their upper level file, e.g. <code class="docutils literal notranslate"><span class="pre">framework.rst</span></code>, and moves the original release notes into a ‘Used’ directory. The Git token is needed to query the git api for the pull request which added each release note.</p>
+<li><p>Create a <a class="reference external" href="https://github.com/settings/personal-access-tokens/new">new fine-grained GitHub personal access token</a>. You don’t need to change any settings, just generate the token.</p></li>
+<li><p>In a command prompt or terminal, navigate to the <a class="reference external" href="https://github.com/mantidproject/mantid/blob/main/tools/ReleaseNotes/release_editor.py">release_editor.py script</a> and run it, passing the correct version number (see example below).
+The script copies all of the separate release notes under the correct heading of their upper level file, e.g. <code class="docutils literal notranslate"><span class="pre">framework.rst</span></code>, and moves the original release notes into a ‘Used’ directory.
+The Git token is needed to query the git api for the pull request. A link to the pull request is automatically added to each release note.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>release_editor.py<span class="w"> </span>--release<span class="w"> </span><span class="m">6</span>.5.0<span class="w"> </span>--git_token<span class="w"> </span>&lt;your_git_token_here&gt;
 </pre></div>
 </div>
@@ -591,18 +593,14 @@ language, layout, and collecting images.</p>
 </li>
 <li><p>Initial changes:</p>
 <ul class="simple">
-<li><p>For each file which needs changes, create a new branch (example name <code class="docutils literal notranslate"><span class="pre">6.5_workbench_release_notes</span></code>) and work on changes to then be merged back into <code class="docutils literal notranslate"><span class="pre">release-next</span></code>.</p></li>
+<li><p>For each file that needs changes, create a new branch (example name <code class="docutils literal notranslate"><span class="pre">6.5_workbench_release_notes</span></code>) and work on changes to be merged into <code class="docutils literal notranslate"><span class="pre">release-next</span></code>.</p></li>
+<li><p>Check that all the pull request links are present and correct.</p></li>
 </ul>
 </li>
 <li><p>Incoming release notes:</p>
-<ul>
-<li><p>As the release sprint goes on, new release note files will be created (existing outside of the ‘Used’ directories). The text from these will need to be copped into the main release note pages (<code class="docutils literal notranslate"><span class="pre">diffraction.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">mantidworkbench.rst</span></code> etc.) and the file itself moved to it’s corresponding ‘Used’ directory.</p></li>
-<li><p>It is best to wait until several of these have built up before making a new branch / pr.</p></li>
-<li><p>To help with finding the new release notes, use the <a class="reference external" href="https://github.com/mantidproject/mantid/blob/main/tools/ReleaseNotes/unused_release_note_finder.py">unused_release_note_finder.py script</a> which will print the location of release notes not within a ‘Used’ directory.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>unused_release_note_finder.py<span class="w"> </span>--release<span class="w"> </span><span class="m">6</span>.5.0
-</pre></div>
-</div>
-</li>
+<ul class="simple">
+<li><p>After amalgamation, any new changes merged into the release branch must have their release notes added directly to the correct release notes page by the author of the pull request.
+The usual <code class="docutils literal notranslate"><span class="pre">&lt;pr-number&gt;.rst</span></code> convention used during normal development must not be used. New release notes must also be edited to integrate them with the existing content.</p></li>
 </ul>
 </li>
 <li><p>Images:</p>
@@ -626,7 +624,7 @@ language, layout, and collecting images.</p>
 <ul>
 <li><p>Check for uncollected release notes using the <a class="reference external" href="https://github.com/mantidproject/mantid/blob/main/tools/ReleaseNotes/unused_release_note_finder.py">unused_release_note_finder.py script</a>.</p></li>
 <li><p>Check <code class="docutils literal notranslate"><span class="pre">main</span></code> for any release notes that have been merged into the wrong branch.</p></li>
-<li><p>Remove any unused headings which have not already been removed from the release notes.</p></li>
+<li><p>Remove any unused headings that have not already been removed from the release notes.</p></li>
 <li><p>Remove all the “Used” release note files and their sub-structure.</p></li>
 </ul>
 </li>
