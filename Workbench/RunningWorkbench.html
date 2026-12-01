@@ -380,6 +380,11 @@ an ErrorReporter window needs to be opened depending on the exit code of the Wor
 </pre></div>
 </div>
 </section>
+<section id="overriding-the-qt-settings-directory">
+<h2>Overriding the Qt Settings Directory<a class="headerlink" href="#overriding-the-qt-settings-directory" title="Link to this heading">#</a></h2>
+<p>By default, Workbench stores Qt <code class="docutils literal notranslate"><span class="pre">QSettings</span></code> INI files under <code class="docutils literal notranslate"><span class="pre">~/.config</span></code> (or <code class="docutils literal notranslate"><span class="pre">$XDG_CONFIG_HOME</span></code>) on Linux/macOS and <code class="docutils literal notranslate"><span class="pre">FOLDERID_RoamingAppData</span></code> (<code class="docutils literal notranslate"><span class="pre">%APPDATA%</span></code>) on Windows. Because Qt ignores the <code class="docutils literal notranslate"><span class="pre">APPDATA</span></code> environment variable on Windows, Workbench also honours <code class="docutils literal notranslate"><span class="pre">MANTID_QSETTINGS_DIR</span></code>, passing it to <code class="docutils literal notranslate"><span class="pre">QSettings.setPath(QSettings.IniFormat,</span> <span class="pre">QSettings.UserScope,</span> <span class="pre">...)</span></code>.</p>
+<p>This variable is primarily used by the test suite to avoid modifying developer settings, and can also be set manually to test with a clean or sample configuration. Because it sets the Qt base directory, Workbench reads and writes <code class="docutils literal notranslate"><span class="pre">&lt;MANTID_QSETTINGS_DIR&gt;/mantidproject/mantidworkbench.ini</span></code> (and <code class="docutils literal notranslate"><span class="pre">QtProject.conf</span></code>).</p>
+</section>
 </section>
 
 
@@ -431,6 +436,7 @@ an ErrorReporter window needs to be opened depending on the exit code of the Wor
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-does-workbench-get-run">How does Workbench get run</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-on-debugging">A note on debugging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overriding-the-qt-settings-directory">Overriding the Qt Settings Directory</a></li>
 </ul>
   </nav></div>
 
