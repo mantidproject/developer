@@ -660,6 +660,31 @@ For example, if a units change is required the <code class="docutils literal not
 </div>
 <p>Because <code class="docutils literal notranslate"><span class="pre">Property</span></code> is generic to input <strong>and</strong> output, the workspace pointers cannot be <code class="docutils literal notranslate"><span class="pre">const</span></code> when shared with a child algorithm.</p>
 </section>
+<section id="cleaning-up-finished-algorithms">
+<h3>Cleaning up finished algorithms<a class="headerlink" href="#cleaning-up-finished-algorithms" title="Link to this heading">#</a></h3>
+<p>Algorithms created through <code class="docutils literal notranslate"><span class="pre">AlgorithmManager::Instance().create()</span></code>, which includes those run from <code class="docutils literal notranslate"><span class="pre">mantid.simpleapi</span></code> and the workbench dialogs, are <em>managed</em>.
+The <code class="docutils literal notranslate"><span class="pre">AlgorithmManager</span></code> keeps a shared pointer to each managed algorithm so that it can be listed and cancelled.
+That shared pointer keeps the algorithm object alive after it finishes, along with everything it owns, such as data members and workspaces held in its properties.</p>
+<p>A finished algorithm becomes ready for garbage collection a few seconds after it finishes.
+<code class="docutils literal notranslate"><span class="pre">AlgorithmManagerImpl::removeFinishedAlgorithms()</span></code> releases every managed algorithm that is ready, and leaves running and recently finished algorithms alone.
+The framework calls it automatically:</p>
+<ul class="simple">
+<li><p>when a new managed algorithm is created</p></li>
+<li><p>when a non-child algorithm finishes executing</p></li>
+<li><p>when the <code class="docutils literal notranslate"><span class="pre">AnalysisDataService</span></code> is cleared (e.g. <code class="docutils literal notranslate"><span class="pre">mtd.clear()</span></code>)</p></li>
+<li><p>when a workspace is deleted from the <code class="docutils literal notranslate"><span class="pre">AnalysisDataService</span></code></p></li>
+</ul>
+<p>When writing an algorithm, or code that runs algorithms, follow the same approach:</p>
+<ul class="simple">
+<li><p>Run algorithms used inside <code class="docutils literal notranslate"><span class="pre">exec()</span></code> as child algorithms with <code class="docutils literal notranslate"><span class="pre">createChildAlgorithm</span></code>.
+Child algorithms are not managed and are released as soon as the last shared pointer to them goes out of scope.</p></li>
+<li><p>Avoid holding large data in data members after <code class="docutils literal notranslate"><span class="pre">exec()</span></code> returns.
+Reset or clear them at the end of <code class="docutils literal notranslate"><span class="pre">exec()</span></code> so the memory is freed even while the algorithm object is still held by the manager.</p></li>
+<li><p>If C++ code needs to release finished managed algorithms at a specific point, call <code class="docutils literal notranslate"><span class="pre">AlgorithmManager::Instance().removeFinishedAlgorithms()</span></code>.
+<strong>Do not</strong> call <code class="docutils literal notranslate"><span class="pre">AlgorithmManager::Instance().clear()</span></code> for this.
+<code class="docutils literal notranslate"><span class="pre">clear()</span></code> removes every algorithm that is not running, including recently finished ones that the GUI or a caller may still be using.</p></li>
+</ul>
+</section>
 <section id="workspacegroup-history-from-processgroups">
 <h3>WorkspaceGroup history from processGroups<a class="headerlink" href="#workspacegroup-history-from-processgroups" title="Link to this heading">#</a></h3>
 <p>When an algorithm is executed with a <code class="docutils literal notranslate"><span class="pre">WorkspaceGroup</span></code> input, the base <code class="docutils literal notranslate"><span class="pre">Algorithm::processGroups()</span></code> implementation normally executes the algorithm again on each group member.
@@ -784,6 +809,7 @@ See <a class="reference internal" href="PythonTypeStubs.html#pythontypestubs"><s
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-features">Further Features</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#child-algorithms">Child Algorithms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cleaning-up-finished-algorithms">Cleaning up finished algorithms</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#workspacegroup-history-from-processgroups">WorkspaceGroup history from processGroups</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enhancing-asynchronous-running">Enhancing asynchronous running</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a></li>
