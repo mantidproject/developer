@@ -46,7 +46,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Architecture" href="Architecture.html" />
-    <link rel="prev" title="Develop without conda" href="GettingStarted/GettingStartedNoneConda.html" />
+    <link rel="prev" title="Develop on MacOS" href="GettingStarted/GettingStartedCondaOSX.html" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="docsearch:language" content="en">
     <link rel="icon" sizes="32x32" href="_static/images/favicon.ico">
@@ -355,7 +355,7 @@ Mantid to users.</p>
 <h2>Conda<a class="headerlink" href="#conda" title="Link to this heading">#</a></h2>
 <p>Mantid provides packages to be consumed by the <a class="reference external" href="https://conda.io">conda</a> package manager.
 Even though it is a single codebase the repository is split across four conda
-packages for users, and a metapackage used to create a development environment:</p>
+packages for users:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">mantid</span></code>: Provides Python access to the non-GUI elements of mantid and allows
 users to import mantid as a Python library for use in other programs.
@@ -367,9 +367,6 @@ with the mantid framework, e.g. instrumentview, sliceviewer, file finder widget 
 workbench.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mantidworkbench</span></code>: The graphical application produced by the Mantid project that
 brings together all of the above packages.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code>: The metapackage used to create a development environment. It contains
-all the required packages for building and testing our software. See <a class="reference internal" href="GettingStarted/GettingStarted.html#gettingstarted"><span class="std std-ref">Environment Setup</span></a>
-for more detail on how to setup a development environment.</p></li>
 </ul>
 <p>Each package is built separately for <code class="docutils literal notranslate"><span class="pre">x64</span></code> Windows, Linux and macOS with the
 exception of <code class="docutils literal notranslate"><span class="pre">mantiddocs</span></code> where a single, <code class="docutils literal notranslate"><span class="pre">noarch</span></code> package is created for all
@@ -411,6 +408,23 @@ mamba<span class="w"> </span>activate<span class="w"> </span>local-package-test
 workbench
 </pre></div>
 </div>
+</section>
+<section id="changing-a-dependency-pin">
+<span id="id4"></span><h3>Changing a Dependency Pin<a class="headerlink" href="#changing-a-dependency-pin" title="Link to this heading">#</a></h3>
+<p>The development environment is defined by <code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code> and locked in <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code>.
+The conda packages are built against the pins in <code class="docutils literal notranslate"><span class="pre">conda/recipes/conda_build_config.yaml</span></code>.
+A package pinned in both files must be pinned identically in each, apart from whitespace.
+To change a pin:</p>
+<ol class="arabic simple">
+<li><p>Edit the pin in <code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code> and, if the package is also listed there, in
+<code class="docutils literal notranslate"><span class="pre">conda/recipes/conda_build_config.yaml</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">lock</span></code> to update <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code>, then <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">install</span></code> to update your local environment,
+and rebuild and test as usual.</p></li>
+<li><p>Commit <code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code> and <code class="docutils literal notranslate"><span class="pre">conda_build_config.yaml</span></code> together.</p></li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">pixi-build-config-pin-check</span></code> pre-commit hook
+(<code class="docutils literal notranslate"><span class="pre">tools/dependencies/check_pixi_build_config_pins.py</span></code>) fails if the two files disagree.
+It reports the differences but does not change either file.</p>
 </section>
 </section>
 <section id="standalone">
@@ -498,34 +512,6 @@ by the CI pipeline to indicate it has been built outside of the standard process
 <p>Most often, you won’t need to upload the packages to Anaconda, this is most useful in cases where installing standalone packages is inconvenient. Standalone package builds created by the jenkins job can be found under the jenkins job build artifacts, this is near the top of the page. Say you built a package for Windows using the jenkins job, you should find a <code class="docutils literal notranslate"><span class="pre">mantidworkbench</span></code> exe file in the build artifacts.</p>
 </section>
 </section>
-<section id="building-a-custom-mantid-developer-environment">
-<span id="build-custom-mantid-developer"></span><h2>Building a custom <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> environment<a class="headerlink" href="#building-a-custom-mantid-developer-environment" title="Link to this heading">#</a></h2>
-<p>This is useful if you need to change a pinned version of one of Mantid’s dependencies and test the change locally.</p>
-<ol class="arabic">
-<li><p>The required tooling lives in the pixi environment backed by the <code class="docutils literal notranslate"><span class="pre">rattler-builder</span></code> feature.</p></li>
-<li><p>Make your changes to the conda recipe files.</p></li>
-<li><p>Change directory to <code class="docutils literal notranslate"><span class="pre">mantid/conda/recipes</span></code></p></li>
-<li><p>Activate the environment and run</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>shell<span class="w"> </span>-e<span class="w"> </span>rattler-builder<span class="w"> </span>--frozen
-<span class="nv">MANTID_VERSION</span><span class="o">=</span><span class="k">$(</span>versioningit<span class="w"> </span>../../<span class="k">)</span><span class="w"> </span>rattler-build<span class="w"> </span>build<span class="w"> </span>-r<span class="w"> </span>./mantid-developer<span class="w"> </span>-m<span class="w"> </span>./conda_build_config.yaml<span class="w"> </span>--output-dir<span class="o">=</span>/home/me/tmp/rattler
-</pre></div>
-</div>
-<p>This will build a local version of <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> with your changes and place it in the directory <code class="docutils literal notranslate"><span class="pre">/home/me/tmp/rattler</span></code>. <strong>This must be outside of the buildtree</strong> because rattler will recursively copy everything.</p>
-</li>
-<li><p>Index the new packages</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>rattler-index<span class="w"> </span>fs<span class="w"> </span>/home/me/tmp/rattler/
-</pre></div>
-</div>
-<p>This will allow conda to install the package by name rather than by file. At this time, creating an environment using the filename will skip installing the dependencies and not use any channels.</p>
-</li>
-<li><p>Create a new environment with the new developer package</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-c<span class="w"> </span>/home/me/tmp/rattler/<span class="w"> </span>-c<span class="w"> </span>neutrons<span class="w"> </span>mantid-developer
-</pre></div>
-</div>
-</li>
-<li><p>You will need to re-run <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--fresh</span> <span class="pre">...</span></code> with this new environment.</p></li>
-</ol>
-</section>
 <section id="exploring-package-contents">
 <h2>Exploring package contents<a class="headerlink" href="#exploring-package-contents" title="Link to this heading">#</a></h2>
 <p>For this example, assume that the package is named <code class="docutils literal notranslate"><span class="pre">mantid</span></code> and the version number is <code class="docutils literal notranslate"><span class="pre">1.2.3</span></code> and that one is using linux.
@@ -567,12 +553,12 @@ Generally a listing of the contents is what is desired</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="GettingStarted/GettingStartedNoneConda.html"
+       href="GettingStarted/GettingStartedCondaOSX.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Develop without conda</p>
+        <p class="prev-next-title">Develop on MacOS</p>
       </div>
     </a>
     <a class="right-next"
@@ -605,6 +591,7 @@ Generally a listing of the contents is what is desired</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conda">Conda</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#building-conda-packages">Building Conda Packages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-a-dependency-pin">Changing a Dependency Pin</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standalone">Standalone</a><ul class="nav section-nav flex-column">
@@ -616,7 +603,6 @@ Generally a listing of the contents is what is desired</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-custom-mantid-developer-environment">Building a custom <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-package-contents">Exploring package contents</a></li>
 </ul>
   </nav></div>

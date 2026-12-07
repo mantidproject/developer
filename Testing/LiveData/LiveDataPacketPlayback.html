@@ -576,7 +576,7 @@ data contained in the files, the commandline syntax is:</p>
 </div>
 <p>For example, suppose we have a set of ADARA-packet files, as saved by the ADARA instrument server, from the SNAP
 instrument run number 68851:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid-developer) [ADARA-data]$ ls -al ${ADARA-data}/SNAP/${68851_DATA} | cut -d' ' -f1-3,6-
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid) [ADARA-data]$ ls -al ${ADARA-data}/SNAP/${68851_DATA} | cut -d' ' -f1-3,6-
 total 799824
 -rw-rw-r--  1 209715276 Nov 20 20:22 ds00000001-s00000001-run-68851.adara
 -rw-rw-r--  1 209715244 Nov 20 20:51 ds00000001-s00000002-run-68851.adara
@@ -601,13 +601,13 @@ possibly several other sections containing <em>run-status</em> and <em>device-de
 still not enough information to reconstruct the stream’s playback order.</p>
 <p>Using <code class="docutils literal notranslate"><span class="pre">summarize</span></code> mode, pointed at this directory, the <em>console</em> log output shows us the location of the <em>session</em>
 log, which then contains the summary content:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid-developer) [ADARA-data]adara_player --config ${adara_player_conf} --summarize "${SOURCE}/0001/*.adara"
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid) [ADARA-data]adara_player --config ${adara_player_conf} --summarize "${SOURCE}/0001/*.adara"
 2026-01-26 05:24:06,189: INFO: Summarizing content of ADARA-packet files ...
 2026-01-26 05:24:06,189: INFO: Session 0001:
 2026-01-26 05:25:19,704: INFO: Summary available at: '${ADARA_PLAYER_LOGS}/session.574768.log'.
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid-developer) [ADARA-data]$cat ${ADARA_PLAYER_LOGS}/session.574768.log
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid) [ADARA-data]$cat ${ADARA_PLAYER_LOGS}/session.574768.log
 2026-01-26 05:24:06,189: INFO: Summarizing content of ADARA-packet files ...
 2026-01-26 05:24:06,189: INFO: Session 0001:
 2026-01-26 05:24:06,190: INFO: Found 9 files ...
@@ -813,7 +813,7 @@ when running these actions, and the directory locations will then automatically 
 BUILD=*** FILL THIS IN! ***
 
 # probable definitions, but check in your own ``${BUILD}/bin/launch_mantidworkbench.sh``
-LOCAL_PRELOAD=${HOME}/mambaforge/envs/mantid-developer/lib/libjemalloc.so.2
+LOCAL_PRELOAD=${REPO_BASE}/.pixi/envs/default/lib/libtbbmalloc_proxy.so.2
 LOCAL_PYTHONPATH=${BUILD}/bin
 
 LIVEDATA_TEST_SCRIPTS=${REPO_BASE}/Framework/PythonInterface/test/python/mantid/LiveData/ADARA/utils/packet_playback/scripts
@@ -839,8 +839,8 @@ ADARA_PLAYER_OUTPUT_DATA=${BUILD}/adara_player_tmp/output_data
 <section id="example-playback-mode-session">
 <h2>Example <code class="docutils literal notranslate"><span class="pre">playback</span></code> mode session<a class="headerlink" href="#example-playback-mode-session" title="Link to this heading">#</a></h2>
 <p>1. In its <strong>own</strong> console: start <cite>adara_player</cite> in <cite>playback</cite> mode:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate your `mantid-developer` environment
-mamba activate mantid-developer
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate the pixi environment of your mantid source directory
+eval "$(pixi shell-hook --manifest-path /path/to/source/mantid --frozen)"
 
 ##
 ## DEFINE all of your environment variables as in ``Setup for examples``!
@@ -856,15 +856,15 @@ LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
   python ${ADARA_PLAYER} --config ${adara_player_conf} --files=${LIVEDATA_TEST_SCRIPTS}/adara_player_sessions.yml
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid-developer) [packet_playback]&gt; LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}  python ${ADARA_PLAYER} --config ${adara_player_conf} --files=${LIVEDATA_TEST_SCRIPTS}/adara_player_sessions.yml
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid) [packet_playback]&gt; LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}  python ${ADARA_PLAYER} --config ${adara_player_conf} --files=${LIVEDATA_TEST_SCRIPTS}/adara_player_sessions.yml
 2026-01-27 05:06:19,835: INFO: Waiting for client connection at /run/user/46619/sock-adara_player...
 2026-01-27 05:06:19,836: INFO: Type CNTL-C to exit.
 </pre></div>
 </div>
 <p>3. In <strong>another</strong> console, run the script that calls <cite>StartLiveData</cite>.  Note that in this script, we change the
 <code class="docutils literal notranslate"><span class="pre">Address</span></code> argument to be our default <code class="docutils literal notranslate"><span class="pre">SERVER_ADDRESS</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate your `mantid-developer` environment
-mamba activate mantid-developer
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate the pixi environment of your mantid source directory
+eval "$(pixi shell-hook --manifest-path /path/to/source/mantid --frozen)"
 
 ##
 ## DEFINE all of your environment variables as in ``Setup for examples``!
@@ -875,7 +875,7 @@ LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
   python adara_player_StartLiveData.py
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid-developer) [scripts]&gt; LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid) [scripts]&gt; LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
   python adara_player_StartLiveData.py
 FrameworkManager-[Notice] Welcome to Mantid 6.14.0.1.dev87
 FrameworkManager-[Notice] Please cite: https://doi.org/10.1016/j.nima.2014.07.029 and this release: https://doi.org/10.5286/Software/Mantid
@@ -897,7 +897,7 @@ Loaded chunk: 210904 events
 MonitorLiveData-[Notice] Run #68851 ended. Clearing existing workspace.
 MonitorLiveData-[Notice] Loading live data chunk 1 at 10:44:23
 MonitorLiveData-[Warning] MonitorLiveData: Execution cancelled by user.
-(mantid-developer) [scripts]$
+(mantid) [scripts]$
 </pre></div>
 </div>
 </section>
@@ -909,8 +909,8 @@ MonitorLiveData-[Warning] MonitorLiveData: Execution cancelled by user.
 sections above, but with a few small changes.</p>
 <p>1. Complete the setup as in <code class="docutils literal notranslate"><span class="pre">Setup</span> <span class="pre">for</span> <span class="pre">examples</span></code>.</p>
 <p>2. a) In its <strong>own</strong> console: start <code class="docutils literal notranslate"><span class="pre">adara_player</span></code> in <code class="docutils literal notranslate"><span class="pre">playback</span></code> mode: <strong>(here we add a “-source” *suffix* to the server address)</strong>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate your `mantid-developer` environment
-mamba activate mantid-developer
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate the pixi environment of your mantid source directory
+eval "$(pixi shell-hook --manifest-path /path/to/source/mantid --frozen)"
 
 ##
 ## DEFINE all of your environment variables as in ``Setup for examples``!
@@ -930,8 +930,8 @@ LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
 </div>
 <p>2. b) In <strong>another</strong> console: start <code class="docutils literal notranslate"><span class="pre">adara_player</span></code> in <code class="docutils literal notranslate"><span class="pre">record</span></code> mode: <strong>(here we use the *default* server
 address)</strong>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate your `mantid-developer` environment
-mamba activate mantid-developer
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate the pixi environment of your mantid source directory
+eval "$(pixi shell-hook --manifest-path /path/to/source/mantid --frozen)"
 
 ##
 ## DEFINE all of your environment variables as in ``Setup for examples``!
@@ -949,8 +949,8 @@ LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
 </pre></div>
 </div>
 <p>3. Finally, in <strong>yet another</strong> console, run the script that calls <cite>StartLiveData</cite>: <strong>(this is exactly the same as for the ``playback`` mode example)</strong>.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate your `mantid-developer` environment
-mamba activate mantid-developer
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate the pixi environment of your mantid source directory
+eval "$(pixi shell-hook --manifest-path /path/to/source/mantid --frozen)"
 
 ##
 ## DEFINE all of your environment variables as in ``Setup for examples``!
@@ -962,7 +962,7 @@ LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
 </pre></div>
 </div>
 <p>After the client session completes, the contents of the <code class="docutils literal notranslate"><span class="pre">${ADARA_PLAYER_OUTPUT_DATA}</span></code> directory should be:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid-developer) [packet_playback]$ tree ${ADARA_PLAYER_OUTPUT_DATA}
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid) [packet_playback]$ tree ${ADARA_PLAYER_OUTPUT_DATA}
 ${ADARA_PLAYER_OUTPUT_DATA}
 └── 0001
     ├── session.adara
@@ -975,8 +975,8 @@ ${ADARA_PLAYER_OUTPUT_DATA}
 in the case of only one client connection (i.e. “session”) a complete session-directory tree will be created.  The
 corresponding command to play this back is just <code class="docutils literal notranslate"><span class="pre">adara_player</span> <span class="pre">${ADARA_PLAYER_OUTPUT_DATA}</span></code> – only specifying the root of the tree.</p>
 <p>4. Just as a reality check, we’ll <strong>verify</strong> the contents of the packet file from the recorded session:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate your `mantid-developer` environment
-mamba activate mantid-developer
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># activate the pixi environment of your mantid source directory
+eval "$(pixi shell-hook --manifest-path /path/to/source/mantid --frozen)"
 
 ##
 ## DEFINE all of your environment variables as in ``Setup for examples``!
@@ -995,7 +995,7 @@ LD_PRELOAD=${LOCAL_PRELOAD} PYTHONPATH=${LOCAL_PYTHONPATH}\
     <span class="s1">'$</span><span class="si">{ADARA_PLAYER_LOGS}</span><span class="s1">/session.615527.log'</span><span class="o">.</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid-developer) [packet_playback]$ cat ${ADARA_PLAYER_LOGS}/session.615527.log
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(mantid) [packet_playback]$ cat ${ADARA_PLAYER_LOGS}/session.615527.log
 2026-01-27 11:33:27,528: INFO: Summarizing content of ADARA-packet files ...
 2026-01-27 11:33:27,528: INFO: Session 0001:
 2026-01-27 11:33:27,529: INFO: Found 1 files ...

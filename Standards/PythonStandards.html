@@ -378,22 +378,11 @@
 <ul class="simple">
 <li><p>Unless otherwise specified, follow <a class="reference external" href="https://www.python.org/dev/peps/pep-0008">PEP 8</a>; this means using
 <a class="reference external" href="https://en.wikipedia.org/wiki/Snake_case">snake_case</a></p></li>
-<li><p>Use <a class="reference external" href="https://black.readthedocs.io/en/stable/">black</a> to format Python code with the configuration in the <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> in the root of the repository</p></li>
 <li><p>Always use four spaces for indentation</p></li>
 <li><p>For docstrings please follow <a class="reference external" href="https://www.python.org/dev/peps/pep-0257">Docstring Conventions PEP 257</a> and document code to
 aid <a class="reference external" href="https://pythonhosted.org/an_example_pypi_project/sphinx.html#full-code-example">sphinx</a></p></li>
 </ul>
-<section id="formatting-with-black">
-<h3>Formatting with black<a class="headerlink" href="#formatting-with-black" title="Link to this heading">#</a></h3>
-<p>To ensure that formatting matches across all developers please use the latest version of black.
-This is installed by the mantid-developer conda metapackage and will eventually be enforced by a pre-commit hook.
-black automatically finds the configuration in the <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> file when executed inside the Mantid source directory.
-To format a given file you may use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">black</span> <span class="pre">path/to/file.py</span></code>.</p>
-<p>To automatically format any Python files you have changed prior to committing you may use the command: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--name-only</span> <span class="pre">--cached</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">'\.py'</span> <span class="pre">|</span> <span class="pre">xargs</span> <span class="pre">python</span> <span class="pre">-m</span> <span class="pre">black</span></code>.
-This will in place format any files with the <code class="docutils literal notranslate"><span class="pre">.py</span></code> extension that you have staged.
-Adding configuration of black into pre-commit is planned.</p>
-<p>The <a class="reference external" href="https://black.readthedocs.io/en/stable/integrations/editors.html">editor integration</a> from black’s documentation provide details.</p>
-</section>
+<p>Formatting is enforced using ruff inside of the pre-commit framework.</p>
 <section id="none-checks">
 <h3>None checks<a class="headerlink" href="#none-checks" title="Link to this heading">#</a></h3>
 <p>Prefer <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">obj</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">None:</span></code> over <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">obj:</span></code>. The latter invokes
@@ -497,7 +486,6 @@ new style. For naming new custom signals, use the <code class="docutils literal 
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#style">Style</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting-with-black">Formatting with black</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#none-checks">None checks</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#license">License</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>

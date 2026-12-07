@@ -295,7 +295,6 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Develop on Windows</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GettingStartedCondaLinux.html">Develop on Linux</a></li>
 <li class="toctree-l1"><a class="reference internal" href="GettingStartedCondaOSX.html">Develop on MacOS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="GettingStartedNoneConda.html">Develop without conda</a></li>
 </ul>
 </div>
 </nav></div>
@@ -447,47 +446,6 @@ Once <code class="docutils literal notranslate"><span class="pre">direnv</span><
 </div>
 <p>The last line is necessary to get the build results into the python path.</p>
 </section>
-<section id="alternative-setup-a-mantid-conda-environment">
-<h2>Alternative: setup a mantid conda environment<a class="headerlink" href="#alternative-setup-a-mantid-conda-environment" title="Link to this heading">#</a></h2>
-<section id="install-miniforge">
-<h3>Install <a class="reference external" href="https://github.com/conda-forge/miniforge/releases">Miniforge</a><a class="headerlink" href="#install-miniforge" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>Choose the latest version of <code class="docutils literal notranslate"><span class="pre">Miniforge3-Windows-x86_64.exe</span></code></p></li>
-<li><p>Run your downloaded <code class="docutils literal notranslate"><span class="pre">Miniforge3-Windows-x86_64.exe</span></code> and work through the installer until it finishes. In order to make it easier later on, check the box that adds conda to your path.</p></li>
-</ul>
-</section>
-<section id="create-the-conda-environment">
-<h3>Create the conda environment<a class="headerlink" href="#create-the-conda-environment" title="Link to this heading">#</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> conda metapackage is deprecated and will be removed in a future release.
-We recommend setting up your development environment with pixi instead.</p>
-</div>
-<p>Create <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> conda environment by following the steps below:</p>
-<ul>
-<li><p>First create a new conda environment and install the <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> conda metapackage.
-You will normally want the nightly version, specified below by adding the label <code class="docutils literal notranslate"><span class="pre">mantid/label/nightly</span></code>.
-Here we have named the conda environment <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> for consistency with the rest of the documentation
-but you are free to choose any name. The <code class="docutils literal notranslate"><span class="pre">neutrons</span></code> channel is also required for PyStoG.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>mantid-developer<span class="w"> </span>mantid/label/nightly::mantid-developer<span class="w"> </span>-c<span class="w"> </span>neutrons<span class="w"> </span>-c<span class="w"> </span>mantid
-</pre></div>
-</div>
-</li>
-<li><p>Then activate the conda environment with</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>activate<span class="w"> </span>mantid-developer
-</pre></div>
-</div>
-</li>
-<li><p>It is important that you regularly update your <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> environment so that the dependencies are consistent with those used in production.
-With your <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code> environment activated, run the following command:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mamba<span class="w"> </span>update<span class="w"> </span>-c<span class="w"> </span>mantid/label/nightly<span class="w"> </span>-c<span class="w"> </span>neutrons<span class="w"> </span>-c<span class="w"> </span>mantid<span class="w"> </span>--all
-</pre></div>
-</div>
-</li>
-</ul>
-<p>See <a class="reference internal" href="../Packaging.html"><span class="doc std std-doc">packaging</span></a> for more information on this topic.</p>
-</section>
-</section>
 <section id="configure-cmake-and-generate-build-files">
 <h2>Configure CMake and generate build files<a class="headerlink" href="#configure-cmake-and-generate-build-files" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -501,7 +459,6 @@ With your <code class="docutils literal notranslate"><span class="pre">mantid-de
 <li><p>If not already activated in the previous step, activate your environment:</p>
 <ul>
 <li><p>For pixi, run <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">shell</span></code> from your mantid source directory, or prefix the commands below with <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span></code> if your build folder is a subdirectory of the source directory.</p></li>
-<li><p>For conda, run <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span> <span class="pre">mantid-developer</span></code>.</p></li>
 </ul>
 </li>
 <li><p>If you want your build directory inside your source directory, run either:</p>
@@ -613,11 +570,6 @@ This option can be passed to CMake on the command line using -DCONDA_BUILD=True.
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#turn-off-python-association-in-windows">Turn off Python association in Windows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clone-the-mantid-source-code">Clone the mantid source code</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-the-mantid-pixi-environment-recommended">Setup the mantid pixi environment (recommended)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-setup-a-mantid-conda-environment">Alternative: setup a mantid conda environment</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-miniforge">Install Miniforge</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-conda-environment">Create the conda environment</a></li>
-</ul>
-</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-cmake-and-generate-build-files">Configure CMake and generate build files</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compile-and-build-using-ms-visual-studio">Compile and Build using MS Visual Studio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compile-and-build-using-ninja">Compile and Build using Ninja</a></li>

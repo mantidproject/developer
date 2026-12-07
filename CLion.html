@@ -360,22 +360,11 @@ from <a class="reference external" href="https://jetbrains.com/clion/download/">
 <section id="development-environment">
 <h2>Development environment<a class="headerlink" href="#development-environment" title="Link to this heading">#</a></h2>
 <p>CLion needs to use the tools from the development environment you set up by following the <a class="reference internal" href="GettingStarted/GettingStarted.html"><span class="doc std std-doc">Getting Started</span></a> guide.
-Follow the section below for your environment.
 In the rest of this page, <code class="docutils literal notranslate"><span class="pre">{ENV}</span></code> refers to the root directory of that environment.</p>
-<section id="pixi">
-<h3>Pixi<a class="headerlink" href="#pixi" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">{ENV}</span></code> is <code class="docutils literal notranslate"><span class="pre">/path/to/source/mantid/.pixi/envs/default</span></code>.</p></li>
 <li><p>To activate the environment in a terminal, navigate to your mantid source directory and run <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">shell</span></code>.</p></li>
 </ul>
-</section>
-<section id="conda">
-<h3>Conda<a class="headerlink" href="#conda" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">{ENV}</span></code> is the location of your conda environment, e.g. <code class="docutils literal notranslate"><span class="pre">/path/to/miniforge/envs/mantid-developer</span></code>.</p></li>
-<li><p>To activate the environment in a terminal, run <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span> <span class="pre">mantid-developer</span></code>.</p></li>
-</ul>
-</section>
 </section>
 <section id="opening-clion">
 <h2>Opening CLion<a class="headerlink" href="#opening-clion" title="Link to this heading">#</a></h2>
@@ -466,17 +455,12 @@ This is useful when you’re working on both Mantid and other projects in CLion 
 <ol class="arabic simple">
 <li><p>Navigate to <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">Settings</span> <span class="pre">&gt;</span> <span class="pre">Build,</span> <span class="pre">Execution,</span> <span class="pre">Deployment</span> <span class="pre">&gt;</span> <span class="pre">CMake</span></code></p></li>
 <li><p>Under <code class="docutils literal notranslate"><span class="pre">environment</span></code>, add new environment variable <code class="docutils literal notranslate"><span class="pre">CONDA_PREFIX</span></code> with value <code class="docutils literal notranslate"><span class="pre">{ENV}</span></code>.</p></li>
-<li><p>Set up the Python interpreter by following the section below for your environment.</p></li>
+<li><p>Set up the Python interpreter as described below.</p></li>
 </ol>
-<section id="pixi-python-interpreter">
-<h4>Pixi Python interpreter<a class="headerlink" href="#pixi-python-interpreter" title="Link to this heading">#</a></h4>
+<section id="python-interpreter">
+<h4>Python interpreter<a class="headerlink" href="#python-interpreter" title="Link to this heading">#</a></h4>
 <p>Navigate to <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">Settings</span> <span class="pre">&gt;</span> <span class="pre">Build,</span> <span class="pre">Execution,</span> <span class="pre">Deployment</span> <span class="pre">&gt;</span> <span class="pre">Python</span> <span class="pre">Interpreter</span> <span class="pre">&gt;</span> <span class="pre">Add</span> <span class="pre">Interpreter</span> <span class="pre">&gt;</span> <span class="pre">Add</span> <span class="pre">Local</span> <span class="pre">Interpreter</span> <span class="pre">&gt;</span> <span class="pre">Select</span> <span class="pre">existing</span></code>,
 then select the <code class="docutils literal notranslate"><span class="pre">python</span></code> executable in your pixi environment: <code class="docutils literal notranslate"><span class="pre">{ENV}/bin/python</span></code> on Linux, or <code class="docutils literal notranslate"><span class="pre">{ENV}/python.exe</span></code> on Windows.</p>
-</section>
-<section id="conda-python-interpreter">
-<h4>Conda Python interpreter<a class="headerlink" href="#conda-python-interpreter" title="Link to this heading">#</a></h4>
-<p>Navigate to <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">Settings</span> <span class="pre">&gt;</span> <span class="pre">Build,</span> <span class="pre">Execution,</span> <span class="pre">Deployment</span> <span class="pre">&gt;</span> <span class="pre">Python</span> <span class="pre">Interpreter</span> <span class="pre">&gt;</span> <span class="pre">Add</span> <span class="pre">Interpreter</span> <span class="pre">&gt;</span> <span class="pre">Add</span> <span class="pre">Local</span> <span class="pre">Interpreter</span> <span class="pre">&gt;</span> <span class="pre">Conda</span> <span class="pre">Environment</span> <span class="pre">&gt;</span> <span class="pre">Use</span> <span class="pre">existing</span> <span class="pre">environment</span></code>,
-then select <code class="docutils literal notranslate"><span class="pre">mantid-developer</span></code>.</p>
 </section>
 </section>
 </section>
@@ -490,18 +474,11 @@ then select <code class="docutils literal notranslate"><span class="pre">mantid-
 <section id="activating-the-environment-in-clion-terminals">
 <h3>Activating the environment in CLion terminals<a class="headerlink" href="#activating-the-environment-in-clion-terminals" title="Link to this heading">#</a></h3>
 <p>It is also useful to have your terminals in CLion to run with your development environment.
-In your <code class="docutils literal notranslate"><span class="pre">home</span></code> directory create a file named <code class="docutils literal notranslate"><span class="pre">.clionrc</span></code> and open it in your favourite text editor, adding the lines for your environment from the sections below.</p>
-<section id="pixi-clionrc">
-<h4>Pixi <code class="docutils literal notranslate"><span class="pre">.clionrc</span></code><a class="headerlink" href="#pixi-clionrc" title="Link to this heading">#</a></h4>
+In your <code class="docutils literal notranslate"><span class="pre">home</span></code> directory create a file named <code class="docutils literal notranslate"><span class="pre">.clionrc</span></code> and open it in your favourite text editor, adding the following lines.</p>
+<section id="clionrc-contents">
+<h4><code class="docutils literal notranslate"><span class="pre">.clionrc</span></code> contents<a class="headerlink" href="#clionrc-contents" title="Link to this heading">#</a></h4>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/.bashrc
 <span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>pixi<span class="w"> </span>shell-hook<span class="w"> </span>--manifest-path<span class="w"> </span>/path/to/source/mantid<span class="w"> </span>--frozen<span class="k">)</span><span class="s2">"</span>
-</pre></div>
-</div>
-</section>
-<section id="conda-clionrc">
-<h4>Conda <code class="docutils literal notranslate"><span class="pre">.clionrc</span></code><a class="headerlink" href="#conda-clionrc" title="Link to this heading">#</a></h4>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/.bashrc
-<span class="nb">source</span><span class="w"> </span>~/miniforge/bin/activate<span class="w"> </span>mantid-developer
 </pre></div>
 </div>
 </section>
@@ -612,24 +589,18 @@ the spelling mistake is real.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-clion">Installing CLion</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-environment">Development environment</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pixi">Pixi</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conda">Conda</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-environment">Development environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-clion">Opening CLion</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-for-a-clion-build">Setup for a CLion Build</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-build-configuration">Additional Build Configuration</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pixi-python-interpreter">Pixi Python interpreter</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#conda-python-interpreter">Conda Python interpreter</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#python-interpreter">Python interpreter</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-with-clion">Building with CLion</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#activating-the-environment-in-clion-terminals">Activating the environment in CLion terminals</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pixi-clionrc">Pixi <code class="docutils literal notranslate"><span class="pre">.clionrc</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#conda-clionrc">Conda <code class="docutils literal notranslate"><span class="pre">.clionrc</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#clionrc-contents"><code class="docutils literal notranslate"><span class="pre">.clionrc</span></code> contents</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-clionrc-in-clion-terminals">Using <code class="docutils literal notranslate"><span class="pre">.clionrc</span></code> in CLion terminals</a></li>
 </ul>
 </li>
